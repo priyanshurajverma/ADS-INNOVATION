@@ -33,7 +33,8 @@ export const ContactSection: React.FC = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/inquiries", {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
+      const res = await fetch(`${apiBase}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

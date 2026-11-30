@@ -40,8 +40,8 @@ export const RFQModal: React.FC<RFQModalProps> = ({
     setErrorMessage(null);
 
     try {
-      // Post to Python FastAPI backend
-      const res = await fetch("http://localhost:8000/api/rfq", {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
+      const res = await fetch(`${apiBase}/api/rfq`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

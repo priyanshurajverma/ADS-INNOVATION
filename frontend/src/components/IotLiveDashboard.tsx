@@ -155,7 +155,8 @@ export const IotLiveDashboard: React.FC = () => {
   const fetchTelemetry = useCallback(async () => {
     setIsUpdating(true);
     try {
-      const res = await fetch("http://localhost:8000/api/iot-metrics");
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
+      const res = await fetch(`${apiBase}/api/iot-metrics`);
       if (res.ok) {
         const data = await res.json();
         if (data.fleet && data.fleet.length > 0) {
